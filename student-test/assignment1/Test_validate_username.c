@@ -18,5 +18,18 @@ void test_validate_my_username()
      * TODO: Replace the line below with your code here as described above to verify your /conf/username.txt 
      * config file and my_username() functions are setup properly
      */
-    TEST_ASSERT_TRUE_MESSAGE(false,"AESD students, please fix me!");
+    //Username called from function 
+    const char *hardcoded = my_username();
+
+    //Username read from conf/username.txt (malloc'd)
+    char *from_conf = malloc_username_from_conf_file();
+    TEST_ASSERT_NOT_NULL_MESSAGE(from_conf,
+                                 "malloc_username_from_conf_file() returned NULL");
+
+    //Assert both strings match 
+    TEST_ASSERT_EQUAL_STRING_MESSAGE(hardcoded, from_conf,
+        "Username mismatch. Fix my_username() or conf/username.txt");
+
+    free(from_conf); /* important: avoid leak */
+    //TEST_ASSERT_TRUE_MESSAGE(false,"AESD students, please fix me!");
 }
